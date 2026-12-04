@@ -10,7 +10,8 @@ local project layer.
 2. Read the global Source Manifest resolved through its installation locator.
 3. Read `docs/wgs-local/SOURCE-OVERLAY.md`.
 4. Read the relevant project record under `docs/projects/`.
-5. Inspect current implementation truth before proposing changes.
+5. Before substantial development, consult the Engineering Canon below.
+6. Inspect current implementation truth before proposing changes.
 
 Canonical global source:
 
@@ -18,6 +19,18 @@ Canonical global source:
 
 Do not treat the newest prompt as the entire source of truth when approved global
 or local project sources exist. Flag conflicts and missing approval.
+
+## Engineering Canon
+
+- [Engineering source map](docs/engineering-canon/02_ENGINEERING_SOURCE_MAP.md)
+- [Engineering playbook](docs/engineering-canon/03_ENGINEERING_PLAYBOOK.md)
+- [Repository instruction template](docs/engineering-canon/04_AGENTS_TEMPLATE.md)
+
+Use these with the Studio OS source sequence and verified local implementation.
+The playbook's proposed stacks and example projects are reference material.
+Record a short acceptance contract before substantial development. Verify
+version-sensitive APIs, preserve existing records through schema changes, and
+test authorization, retries and recovery where the change touches them.
 
 ## Local technical rules
 

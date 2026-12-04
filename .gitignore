@@ -24,3 +24,13 @@ storage/sess_*
 Thumbs.db
 *.swp
 *.tmp
+
+# Private preview campaigns and release bundles
+/wgs-preview-private/
+/wgs-preview-release/
+/wgs-preview-backups/
+__pycache__/
+preview.sqlite3
+preview.sqlite3-*
+sent-mail.json
+sent-mail-cursor.json
