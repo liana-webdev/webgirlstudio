@@ -1,0 +1,35 @@
+name: Publish Hostinger preview branch
+on:
+  push:
+    branches: [main]
+    paths: ['preview/**', '.github/workflows/preview-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-hostinger-preview
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish the preview directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=deploy/hostinger-preview
+          tree=$(git rev-parse HEAD:preview)
+          parents=()
+          if [[ -n "$(git ls-remote --heads origin "refs/heads/$branch")" ]]; then
+            git fetch --depth=1 origin "refs/heads/$branch"
+            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]; then exit 0; fi
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          git config user.name 'Web Girl Studio'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          release=$(git commit-tree "$tree" "${parents[@]}" -m "Publish preview from $(git rev-parse HEAD)")
+          git push origin "$release:refs/heads/$branch"

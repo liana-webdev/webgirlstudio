@@ -1,0 +1,11 @@
+DirectoryIndex index.php
+Options -Indexes
+<IfModule LiteSpeed>
+    CacheLookup off
+</IfModule>
+<FilesMatch "^(?!index\.php$).*\.(php|sql)$">
+    Require all denied
+</FilesMatch>
+
+# A hosting Git checkout may retain internal Git metadata.
+RedirectMatch 404 "(?i)(^|/)\.git(?:/|$)"
